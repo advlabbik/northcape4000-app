@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 132" role="img" aria-label="NorthCape4000">
+  <!-- ✱ wordmark segnaposto: sostituire con il logo ufficiale NC4K (chiedere ad Alessio) -->
+  <g stroke="#00506f" stroke-width="5.5" fill="none" stroke-linecap="round">
+    <circle cx="52" cy="56" r="36"/>
+    <ellipse cx="52" cy="56" rx="15.5" ry="36"/>
+    <path d="M20.5 44h63M20.5 68h63"/>
+  </g>
+  <text x="104" y="50" font-family="'Space Grotesk','Segoe UI',Arial,sans-serif" font-weight="700" font-size="33" letter-spacing=".5" fill="#00506f">NORTH CAPE</text>
+  <text x="104" y="92" font-family="'Space Grotesk','Segoe UI',Arial,sans-serif" font-weight="700" font-size="42" letter-spacing="3" fill="#00506f">4000</text>
+  <rect x="228" y="62" width="76" height="30" rx="4" fill="#c8090d"/>
+  <text x="266" y="83" font-family="'Space Grotesk','Segoe UI',Arial,sans-serif" font-weight="700" font-size="15" fill="#ffffff" text-anchor="middle">NC4K</text>
+  <text x="104" y="118" font-family="'Inter','Segoe UI',Arial,sans-serif" font-weight="600" font-size="10.5" letter-spacing="2.1" fill="#4a6373">UNSUPPORTED BICYCLE ADVENTURE</text>
+</svg>

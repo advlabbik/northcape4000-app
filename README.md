@@ -1,0 +1,116 @@
+# NorthCape4000 App
+
+Web app (PWA) che accompagna i partecipanti della **NorthCape4000** — l'avventura ultradistance da Rovereto/Berlino a Capo Nord — prima, durante e dopo l'evento. Sostituisce la Rider Guide su Canva (EN-only, 7 versioni re-inviate via email nel 2026) con **un solo link a contenuto sempre aggiornato**.
+
+**Derivata da [`advlabbik/tuscany-trail-app`](https://github.com/advlabbik/tuscany-trail-app)** (a sua volta figlia di [`tg-guida`](https://github.com/advlabbik/tg-guida)): stessa architettura, contenuti e palette rifatti per la NC4K. Documento di progettazione completo: `Piano_App_NC4K_15ago2026.md` nella cartella Cowork "Sviluppo del business degli eventi".
+
+Vanilla JS, nessun build step: `index.html` + file dati/logica/stile caricati come script globali. Nessun bundler, nessuna dipendenza npm.
+
+## Le differenze strutturali rispetto a tuscany-trail-app
+
+| Cosa | Come |
+|---|---|
+| **Lingua** | QUI L'INGLESE COMANDA (84% stranieri, guida ufficiale EN-only). Default `en`, italiano secondario. `content.js` ha `en` prima di `it` |
+| **Due partenze** | Rovereto (NC4K, 25/7) e Berlino (NC3000, 30/7). Overlay di scelta al primo avvio (`nc-start` in localStorage) — pilota countdown, PIN WHIP, meccanico, tratte visibili, mappa Dormire |
+| **`tratte[]` invece di `percorsi[]`** | 9 route ufficiali 01–09 + la variante 04 di Berlino (id `04r`/`04b`), con campo `partenza: rovereto\|berlino\|comune` |
+| **`gates[]` + Carnet** | I 4 Gate + l'arrivo in una vista dedicata (#carnetview) con spunte manuali (`nc-carnet`), indirizzi tap-to-Maps, orari, note. Card di avanzamento in Home e Percorso |
+| **`finestre[]`** | Le date-chiave (min partenza Gate 4, min/max Nordkapp, Finisher, Extra Time) mostrate in Home durante quando non ancora scadute |
+| **Capitolo Rientro** | Tema dedicato dentro Info (`rientrosec`) + card in Home dopo: bus Alta, traghetto Tromsø, corridoio Rovaniemi, scatoloni, bici sui mezzi |
+| **Meteo polare** | 10 località da Rovereto a Capo Nord, `timezone=auto` (3 fusi), max 7 colonne; widget sole con gestione **sole di mezzanotte** (daylight ≥ 24h ⇒ niente orario tramonto) |
+| **Ferry** | Card dedicata in Info con operatori, terminal e partenze tipiche 2026 |
+
+## Come si apre
+
+Serve un server statico qualsiasi (serve HTTPS/localhost per geolocalizzazione e service worker):
+
+```bash
+python -m http.server 8000
+```
+
+Poi apri `index.html`. Il codice di accesso demo è `NC4K2027` (✱ segnaposto, vedi `#gate` in `index.html`). La barra per cambiare fase (prima/durante/dopo) si attiva con `?demo=1`. Al primo accesso l'app chiede la partenza (Rovereto/Berlino).
+
+**Usa questo per vedere l'effetto di una modifica prima di pushare.** `main` fa deploy automatico su GitHub Pages, cioè in produzione.
+
+## Struttura
+
+| File/cartella | Contenuto |
+|---|---|
+| `index.html` | Markup + tutta la logica (tab, gate, scelta partenza, vista Carnet, vista percorso, GPS live, meteo polare, ricerca, PWA) |
+| `content.js` | `window.CONTENT.en` / `.it` — tutti i testi, bilingue con **EN che comanda**. Contiene `partenze`, `tratte`, `gates`, `finestre`, `ferry`, `rientro`, `paesi`, `infoCards`, `preparazione` |
+| `tracks.js` / `poi.js` | **Oggi vuoti**: si generano con gli script quando arrivano i GPX (le tracce vivono su RwGPS). POI: leggere PRIMA `docs/generazione-poi.md` — c'è la sezione NC4K (per tratta, nord prima, corridoi larghi) |
+| `styles.css` | Design system. Palette NC4K dal sito ufficiale (blu petrolio `#00506f`, rosso `#c8090d`, teal, fondi freddi) — i **nomi** dei token restano quelli di tg-guida (`--lime` = primario, oggi blu NC4K) |
+| `icons.js` + `icons/sprite.svg` | Icone Lucide via sprite (aggiunte stamp, ship, bus, package, medal, clock, globe, mail, id-card) |
+| `assets/` | `nc-logo.svg` / `nc-logo-white.svg` — **wordmark segnaposto ✱**, da sostituire col logo ufficiale |
+| `scripts/` | `gen_tracks.py` (GPX → tracks.js) e `gen_poi.py` (Overpass → poi.js), route-agnostici |
+| `manifest.webmanifest`, `sw.js` | PWA + service worker network-first. **Bumpare `CACHE` in `sw.js` a ogni modifica dei file** |
+
+## Stato attuale (15 agosto 2026) — prototipo, non inviato ai partecipanti
+
+Fatto: contenuti bilingui EN/IT dal porting della Riders Guide 2026 V1.6 (mappa di porting nel documento di progettazione, §6), due partenze con scelta persistente, sezione Carnet, capitolo Rientro, finestre temporali, ferry, schede-paese, Arriva preparato in versione NC4K (gilet e luci obbligatori in cima), meteo lungo il corridoio con gestione artica, mappa Stay22 sulla città di partenza.
+
+Le tracce non ci sono ancora e l'app lo dichiara — bottoni "Track in app coming soon", minimappa spenta, Live che spiega quando si accende. Non è uno stato rotto, è lo stato comunicato.
+
+**⚠️ Tutti i dati sono dell'edizione 2026** (date, orari, PIN, link WHIP): l'app nasce così per progettare sui dati veri, e si aggiorna quando l'organizzazione chiude l'edizione X 2027. Ogni dato da aggiornare è marcato `✱` nei commenti: `grep -n '✱' content.js index.html styles.css` per l'elenco.
+
+### In sospeso, con la dipendenza che li blocca (dal piano §8)
+
+| Cosa | Chi sblocca |
+|---|---|
+| Date/orari/PIN edizione X 2027 (oggi tutto 2026 ✱) | organizzazione |
+| Logo e palette ufficiali per l'app (oggi wordmark ✱ + colori letti dal sito) | Alessio |
+| Lingue definitive (oggi EN+IT; il tedesco — 171 rider — è da decidere) | Andrea |
+| Codice di accesso reale (oggi `NC4K2027` ✱) | Andrea |
+| Tracce GPX per app (accordo RwGPS €12,9k/anno: **rileggere il contratto** prima di decidere quanto mostrare in-app — compromesso CiT: studio su mappa nostra, navigazione su RwGPS) | Andrea/contratto |
+| POI per tratta (pipeline pronta, vedi `docs/generazione-poi.md` sezione NC4K) | dopo i GPX |
+| Categoria bike shop nel gen_poi (da portare da `cycling-in-tuscany`, POI v2) | sessione dedicata |
+| Bus Honningsvåg–Alta 2027 + spike API Entur (orari live con fallback statico) | verifica snelandia.no / entur.no |
+| Taxi Honningsvåg/Nordkapp (numeri, bici a bordo) — non in guida, valore nostro | ricerca + telefonate |
+| Traghetto costiero Honningsvåg→Tromsø (orari southbound, bici, prezzi) | hurtigruten.com / havilavoyages.com |
+| Bus estivi Honningsvåg→Rovaniemi (esistenza 2027) | Eskelisen / Arctic Route |
+| Orari ferry 2027 (oggi tabella 2026 ✱) | operatori, a marzo |
+| WHIP confermato 2027 + funzionamento "satellite app" arrivi | organizzazione |
+| Notifiche push (23 giorni di evento: massimo senso qui) | progetto Supabase dedicato NC4K — non riusare quello del Trentino |
+| Woo northcape4000.com non collegato al Marketing Hub (ordini mai sincati) | fix pipeline — senza, il lancio dell'1/12 non è misurabile |
+
+## Quando arrivano i GPX
+
+1. Copia i file in `gpx/` (nome consigliato `nc4k-2027-05.gpx` ecc.).
+2. Genera le tracce per tratta — le chiavi sono gli id di `content.js` (`01`…`09`, `04r`, `04b`):
+   ```bash
+   python scripts/gen_tracks.py 05="gpx/nc4k-2027-05.gpx"
+   ```
+3. In `content.js` imposta `tratte[].gpx` al percorso del file — in **tutte e due le lingue**.
+4. Genera i POI **per tratta, partendo dal nord**: prima leggi `docs/generazione-poi.md` (sezione NC4K in testa).
+5. Bumpa `CACHE` in `sw.js`.
+6. Verifica in locale, poi branch → merge su `main`.
+
+I km/D+ ufficiali per tratta arrivano da RwGPS/organizzazione — **mai ricalcolarli dal GPX**.
+
+## Regole di scrittura dei testi (decisioni di Andrea)
+
+- **Mai i due punti `:` nella prosa**, in nessuna lingua (ok solo negli orari tipo 14:30).
+- Nell'app c'è **solo quello che è stato comunicato** ai partecipanti. Le voci del Rientro non presenti in guida (Tromsø, Rovaniemi, taxi) sono scritte senza orari/prezzi inventati e con l'invito esplicito a verificare con l'operatore.
+- Bilingue: ogni testo nuovo va in **entrambe** le lingue in `content.js`, EN per primo.
+- **Airbnb non si mette.** Nessun pulsante o link esterno, mai (regola 15/8/2026, vale per tutti i progetti).
+- Le scadenze (codici sconto, promo) sono **campi**, non testo: il codice Vittoria 2026 è rimasto in guida con la scadenza vecchia per 7 versioni — errore da non replicare.
+
+## Stay22
+
+Mappa in Dormire con AID aziendale **`adventurelabsrl`** (quello che incassa le commissioni — non cambiarlo) e campagna **`nc4kapp2027`**. La mappa si centra sulla **città della partenza scelta** (Rovereto/Berlino) con check-in la notte prima del via; il potenziale vero sono le ~20 notti lungo tutto il corridoio (sul TG la mappa Stay22 ha fatto 38 prenotazioni in 48h su ~500 iscritti). `maincolor 00506F`.
+
+## Deploy e metodo di lavoro
+
+- Deploy automatico su **GitHub Pages da `main`** (produzione). Verificare **sempre in locale prima** di pushare.
+- **Branch di vita breve → verifica → merge su `main`**. Prima di ogni pubblicazione grossa, **tag di ritorno** su `main` (rollback = push della tag vecchia con force).
+- `git pull` sempre prima di pushare (Francesco lavora in parallelo).
+- La build di Pages ogni tanto non parte da sola: se dopo qualche minuto il sito serve la versione vecchia, un commit vuoto la risveglia.
+- README e issue si aggiornano **come parte del lavoro**, non dopo.
+
+## Trappole note (ereditate da tg-guida/tuscany-trail-app)
+
+- La traccia di `tracks.js` è semplificata e misura il 2-3% in meno del GPX; `routeGeom()` riallinea coi POI àncora. **Km e D+ ufficiali mai dal GPX.**
+- `tratte[].dplus` è **testo formattato** per lingua; `km` è un numero o `null` (l'interfaccia mostra "in arrivo" da sola).
+- `fitBounds` sulla vista percorso sempre con `animate:false`.
+- Bumpare sempre `CACHE` in `sw.js`, o chi ha l'app installata resta indietro di una versione.
+- Le chiavi `localStorage` sono prefissate **`nc-`**: tg-guida (`tg-`) e tuscany-trail-app (`tt-`) condividono l'origin `advlabbik.github.io` — senza prefisso ci si pesta i piedi.
+- Frecce direzionali dentro la mappa Stay22: già provate e scartate (Stay22 le rende come pallini).
