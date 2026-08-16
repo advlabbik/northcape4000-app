@@ -114,3 +114,12 @@ Mappa in Dormire con AID aziendale **`adventurelabsrl`** (quello che incassa le 
 - Bumpare sempre `CACHE` in `sw.js`, o chi ha l'app installata resta indietro di una versione.
 - Le chiavi `localStorage` sono prefissate **`nc-`**: tg-guida (`tg-`) e tuscany-trail-app (`tt-`) condividono l'origin `advlabbik.github.io` — senza prefisso ci si pesta i piedi.
 - Frecce direzionali dentro la mappa Stay22: già provate e scartate (Stay22 le rende come pallini).
+
+## Decisioni ecosistema — 16 agosto 2026
+
+Analisi completa dei 4 progetti digitali e registro decisioni con le motivazioni nella pagina Notion [Ecosistema App BAS — analisi e registro decisioni](https://app.notion.com/p/3bef88ad0121819487aceb41d1a89781). Qui solo ciò che tocca questo repo.
+
+- **Timestamp sui timbri** — `nc-carnet` salva l'orario della spunta al posto di `true` (truthy-compatibile, zero migrazioni). Abilita parziale per Gate, delta tra Gate, card totale all'arrivo e countdown sulla chiusura Finisher (le date sono già in `finestre[]`). È un ricordo personale, non una classifica — il tracking ufficiale resta WHIP e va detto in interfaccia. Attenzione — `dataPartenza` va scritta con offset esplicito o calcolata in UTC, perché in Finlandia/Norvegia il telefono può passare a EET.
+- **Tappe consigliate + hotel** — sezione per partenza appoggiata alle tratte 01-09, contenuti dal piano tappe di Andrea (pagina Notion "Come prepararsi per la NorthCape4000"); Stay22 con campagna per tappa e date mobili (da sistemare il ricentro che oggi tiene le date della notte pre-partenza); hotel consigliato a baratto il primo anno, non a listino. Da avere pronta per l'on-sale del 1/12.
+- **Card condivisibili** — al timbro del Gate e all'arrivo, col parziale dentro (motore canvas + Web Share condiviso, nasce su tg-guida). Serve il logo vero da Alessio — una card mediocre non viene condivisa.
+- **Push** — progetto Supabase dedicato NC4K, mai riusare quello del Trentino (subscription legate al dominio, raggio del danno separato).
