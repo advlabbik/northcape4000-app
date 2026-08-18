@@ -114,6 +114,7 @@ Mappa in Dormire con AID aziendale **`adventurelabsrl`** (quello che incassa le 
 - Bumpare sempre `CACHE` in `sw.js`, o chi ha l'app installata resta indietro di una versione.
 - Le chiavi `localStorage` sono prefissate **`nc-`**: tg-guida (`tg-`) e tuscany-trail-app (`tt-`) condividono l'origin `advlabbik.github.io` — senza prefisso ci si pesta i piedi.
 - Frecce direzionali dentro la mappa Stay22: già provate e scartate (Stay22 le rende come pallini).
+- **Marker delle mappe — regola condivisa con tutti i progetti BAS** (imparata a spese di `cycling-in-tuscany`, due bug identici il 18/8/2026). Il posizionamento del marker lo fa la libreria con una sua classe (`.leaflet-marker-icon` qui, `.maplibregl-marker` in MapLibre): **mai dichiarare `position`** sull'elemento passato al marker e **mai riassegnare `className`** su un marker già sulla mappa — l'attributo intero cancella le classi della libreria. Solo `classList.add/remove/toggle`. Sintomo: i pin lasciano il tracciato, vanno **in diagonale** e finiscono fuori mappa. Qui non capita perché al cambio filtro si ricostruiscono i layer: **è il metodo giusto, tenerlo.** Spiegazione estesa nel README di `advlabbik/cycling-in-tuscany`.
 
 ## Decisioni ecosistema — 16 agosto 2026
 
