@@ -296,6 +296,13 @@ paesi: [
   { id: "no", bandiera: "🇳🇴", nome: "Norway", valuta: "Krone (NOK) — cards everywhere", em: "112 · medical 113", sim: "Outside the EU — most EU plans include it, check yours", market: "Rema 1000, Kiwi, Coop, Joker" }
 ],
 
+/* Live tracking WHIP. Embed identico a quello della home di northcape4000.com
+   (iframe verso www.whip.live/event-tracking/<CODICE>, nessun X-Frame-Options).
+   Stringa vuota = la finestra non compare per niente.
+   ✱ NC4R26 e' il codice dell'edizione 2026: quando WHIP apre l'evento dell'anno
+   dell'app va cambiato qui, in tutte e due le lingue. */
+whipUrl: "https://www.whip.live/event-tracking/NC4R26",
+
 infoCards: [
   { id: "canali", tema: "Official channels", icona: "📧", titolo: "One email, no DMs",
     corpo: "All official communication runs through info@northcape4000.com — write there and add it to your safe senders. Social DMs get lost and are not answered. Do not unsubscribe from the newsletter, important updates travel that way.",
@@ -367,9 +374,15 @@ infoCards: [
 ],
 
 live: {
+  whip: {
+    titolo: "Where everyone else is",
+    testo: "The official live tracking map. See in real time where the riders are along the route.",
+    nota: "",
+    apri: "Open full screen"
+  },
   gps: {
     titolo: "Where am I?",
-    testo: "Turn on the GPS and the guide tells you which kilometre of the route you are at and what lies ahead — water, food, places to sleep. It lights up when the tracks are loaded into the app."
+    testo: "Turn on the GPS and the guide tells you which kilometre of the route you are at and what lies ahead — water, food, places to sleep — and the weather where you are. The route part lights up when the tracks are loaded into the app."
   }
 },
 
@@ -812,6 +825,13 @@ paesi: [
   { id: "no", bandiera: "🇳🇴", nome: "Norvegia", valuta: "Corona (NOK) — carte ovunque", em: "112 · sanitaria 113", sim: "Fuori UE — molti piani UE la includono, verifica il tuo", market: "Rema 1000, Kiwi, Coop, Joker" }
 ],
 
+/* Live tracking WHIP. Embed identico a quello della home di northcape4000.com
+   (iframe verso www.whip.live/event-tracking/<CODICE>, nessun X-Frame-Options).
+   Stringa vuota = la finestra non compare per niente.
+   ✱ NC4R26 e' il codice dell'edizione 2026: quando WHIP apre l'evento dell'anno
+   dell'app va cambiato qui, in tutte e due le lingue. */
+whipUrl: "https://www.whip.live/event-tracking/NC4R26",
+
 infoCards: [
   { id: "canali", tema: "Canali ufficiali", icona: "📧", titolo: "Una sola email, niente DM",
     corpo: "Tutta la comunicazione ufficiale passa da info@northcape4000.com — scrivi lì e aggiungila ai mittenti sicuri. I DM sui social si perdono e non ricevono risposta. Non disiscriverti dalla newsletter, gli aggiornamenti importanti viaggiano da lì.",
@@ -883,9 +903,15 @@ infoCards: [
 ],
 
 live: {
+  whip: {
+    titolo: "Dove sono gli altri",
+    testo: "La mappa del live tracking ufficiale. Vedi in tempo reale dove sono i partecipanti lungo il percorso.",
+    nota: "",
+    apri: "Apri a schermo intero"
+  },
   gps: {
     titolo: "Dove sono?",
-    testo: "Attiva il GPS e la guida ti dice a che chilometro del percorso sei e cosa hai davanti — acqua, cibo, posti per dormire. Si accende quando le tracce vengono caricate nell'app."
+    testo: "Attiva il GPS e la guida ti dice a che chilometro del percorso sei e cosa hai davanti — acqua, cibo, posti per dormire — e che tempo fa dove sei. La parte sul percorso si accende quando le tracce vengono caricate nell'app."
   }
 },
 
