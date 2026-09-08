@@ -382,7 +382,7 @@ live: {
   },
   gps: {
     titolo: "Where am I?",
-    testo: "Turn on the GPS and the guide tells you which kilometre of the route you are at and what lies ahead — water, food, places to sleep — and the weather where you are. The route part lights up when the tracks are loaded into the app."
+    testo: "As soon as you open this screen the guide looks for your position and tells you which kilometre of the route you are at and what lies ahead — water, food, places to sleep — and the weather where you are. The route part lights up when the tracks are loaded into the app."
   }
 },
 
@@ -522,6 +522,7 @@ ui: {
   caricamentoAlloggi: "Loading accommodation map…",
   mioPercorso: "My leg",
   attivaGps: "Turn on GPS",
+  aggiornaPos: "Refresh my position",
   gpsCerco: "Finding your position…",
   gpsNo: "GPS not available on this device.",
   gpsNegato: "Cannot read your position. Check your phone permissions.",
@@ -913,7 +914,7 @@ live: {
   },
   gps: {
     titolo: "Dove sono?",
-    testo: "Attiva il GPS e la guida ti dice a che chilometro del percorso sei e cosa hai davanti — acqua, cibo, posti per dormire — e che tempo fa dove sei. La parte sul percorso si accende quando le tracce vengono caricate nell'app."
+    testo: "Appena apri questa schermata la guida cerca la tua posizione e ti dice a che chilometro del percorso sei e cosa hai davanti — acqua, cibo, posti per dormire — e che tempo fa dove sei. La parte sul percorso si accende quando le tracce vengono caricate nell'app."
   }
 },
 
@@ -1052,6 +1053,7 @@ ui: {
   caricamentoAlloggi: "Caricamento mappa alloggi…",
   mioPercorso: "La mia tratta",
   attivaGps: "Attiva il GPS",
+  aggiornaPos: "Aggiorna la posizione",
   gpsCerco: "Ricerca posizione…",
   gpsNo: "GPS non disponibile su questo dispositivo.",
   gpsNegato: "Non riesco a leggere la posizione. Controlla i permessi del telefono.",
