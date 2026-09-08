@@ -137,6 +137,46 @@ una pagina rotta. Testi in `live.whip` (titolo, testo, nota, apri).
 
 **Codice evento** — `whipUrl` punta a `NC4R26`, il codice dell'edizione 2026 (✱): va aggiornato con quello dell'edizione dell'app quando WHIP lo apre.
 
+## Tre correzioni d'uso, portate dalle app sorelle (8 settembre 2026, branch `cerca-info-live-posizione`)
+
+Nate su `tuscany-trail-app` da tre osservazioni di Andrea, portate poi su
+`tg-guida` e qui. Un commit per correzione, cherry-pick dagli altri repo.
+
+1. **Il tasto Cerca si vede** — era una lente grigia fra elementi grigi. Ora e'
+   in accento con la parola scritta accanto alla lente; sotto i 360 px resta la
+   sola lente, colorata. Alla prima apertura un fumetto dice a cosa serve, con
+   esempi presi da questa app (acqua, regole, i Gate, alloggi, il rientro); si
+   chiude al tocco o da solo dopo 7 secondi e non torna piu' (`nc-cerca-visto`).
+   Il pallino delle novita' e' passato a rosso e il logo sa restringersi:
+   a 375 px col tasto scritto per esteso altrimenti finiva fuori schermo.
+   Testi: `cercaLabel`, `cercaTip` (EN+IT).
+
+2. **Le schede delle Informazioni tornano chiuse** — lista di titoli, si tocca
+   quella che serve. Testata come bottone (`div` + `role="button"` +
+   `aria-expanded`, Invio e Barra spaziatrice a mano), freccia in CSS, nessuna
+   icona nuova nello sprite. Chi arriva da una ricerca globale trova la scheda
+   aperta (`apriInfoCard`). **Due cose specifiche di questa app:** i contenuti
+   "vivi" di `infoExtra()` (PIN WHIP, meccanico della partenza scelta, tabella
+   del traghetto, schede paese, accesso al Carnet) e il secondo link stanno
+   dentro il corpo che si apre; e le card del **Rientro** — quelle dei passi
+   hanno la testata apribile come le altre, mentre l'intro e la chiusa, che
+   testata non ce l'hanno, nascono con la classe `open`: senza, il corpo
+   nascosto le farebbe sparire e non ci sarebbe modo di riaprirle.
+
+3. **Il Live prende la posizione da solo** — l'apertura della tab chiede la
+   posizione e con lo stesso permesso accende il meteo. Tutto passa da
+   `avviaLive(forza)`, che alza il flag **prima** di `startGPS()` — che a sua
+   volta chiama `openTab('live')` e altrimenti rientrerebbe all'infinito — e
+   parte una volta sola per sessione; anche `data-gps` e `data-share` passano
+   di li'. Il pulsante resta e forza il riavvio, e dal primo fix si chiama
+   "Refresh my position" (`aggiornaPos`, EN+IT). Qui `TRACKS` e' vuoto: nel
+   Live si vede il meteo e il messaggio che le tracce arrivano, che e' giusto.
+
+Collaudo dell'8/9 in locale a 375 px con posizione simulata: fumetto, schede
+info con PIN e Carnet dentro il corpo che si apre, card del Rientro (intro e
+chiusa restano visibili, i cinque passi si aprono a tocco), e Live col meteo
+al primo fix. Service worker a `nc4k-app-v3`.
+
 ## A cosa servono le app degli eventi (Andrea, 19 agosto 2026)
 
 Cornice valida per tutte le app evento BAS, comprese quelle non ancora nate — da rileggere prima di aggiungere o togliere qualcosa.
