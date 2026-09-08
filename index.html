@@ -1232,21 +1232,30 @@ function infoExtra(c){
 }
 function rientroCardsHtml(){
   const r = C.rientro;
-  let h = `<div class="card icard" data-tema="${esc(temaRientro())}" data-cerca="${esc((r.titolo+' '+r.intro).toLowerCase())}">
+  /* L'intro e la chiusa del Rientro non hanno testata: sono due paragrafi, non
+     schede da aprire. Nascono con la classe `open` perche' il corpo di una
+     .icard chiusa e' nascosto, e senza testata non ci sarebbe modo di aprirle. */
+  let h = `<div class="card icard open" data-tema="${esc(temaRientro())}" data-cerca="${esc((r.titolo+' '+r.intro).toLowerCase())}">
     <div class="body"><p>${esc(r.intro)}</p></div></div>`;
   h += r.passi.map(p=>`<div class="card icard" id="rientro-${p.id}" data-tema="${esc(temaRientro())}"
       data-cerca="${esc((p.titolo+' '+p.testo+' '+(p.righe||[]).join(' ')).toLowerCase())}">
-    <div class="head"><span class="e">${icon(p.icona || 'map-pin', 20)}</span><h3>${esc(p.titolo)}</h3></div>
-    <div class="body"><p>${esc(p.testo)}</p>
+    <div class="head" role="button" tabindex="0" aria-expanded="false" aria-controls="rbody-${p.id}"><span class="e">${icon(p.icona || 'map-pin', 20)}</span><h3>${esc(p.titolo)}</h3><span class="chev"></span></div>
+    <div class="body" id="rbody-${p.id}"><p>${esc(p.testo)}</p>
     ${(p.righe && p.righe.length) ? p.righe.map(x=>`<div class="rnote">• ${esc(x)}</div>`).join('') : ''}</div>
   </div>`).join('');
-  h += `<div class="card icard" data-tema="${esc(temaRientro())}" data-cerca="${esc(r.chiusa.toLowerCase())}">
+  h += `<div class="card icard open" data-tema="${esc(temaRientro())}" data-cerca="${esc(r.chiusa.toLowerCase())}">
     <div class="body"><p class="muted">${esc(r.chiusa)}</p></div></div>`;
   return h;
 }
 function temaRientro(){
   const c = C.infoCards.find(x => x.rientro);
   return c ? c.tema : '';
+}
+function apriInfoCard(card){
+  if (!card || !card.classList.contains('icard')) return;
+  card.classList.add('open');
+  const head = card.querySelector('.head');
+  if (head) head.setAttribute('aria-expanded', 'true');
 }
 function renderInfo(){
   let h = `<input id="infosearch" type="search" placeholder="${esc(U.cercaInfo)}" autocomplete="off"/>
@@ -1258,8 +1267,8 @@ function renderInfo(){
       h += `<h2 class="itheme"${c.rientro ? ' id="rientrosec"' : ''} data-tema="${esc(c.tema)}">${esc(c.tema)}</h2>`;
     }
     h += `<div class="card icard" id="info-${c.id}" data-tema="${esc(c.tema)}" data-cerca="${esc((c.titolo+' '+c.corpo+' '+c.cerca).toLowerCase())}">
-      <div class="head"><span class="e">${icon(ICONS[c.id] || 'info', 20)}</span><h3>${esc(c.titolo)}</h3></div>
-      <div class="body">${c.corpo ? `<p>${esc(c.corpo)}</p>` : ''}
+      <div class="head" role="button" tabindex="0" aria-expanded="false" aria-controls="ibody-${c.id}"><span class="e">${icon(ICONS[c.id] || 'info', 20)}</span><h3>${esc(c.titolo)}</h3><span class="chev"></span></div>
+      <div class="body" id="ibody-${c.id}">${c.corpo ? `<p>${esc(c.corpo)}</p>` : ''}
       ${infoExtra(c)}
       ${c.link ? `<a class="btn small sec" href="${c.link.url}" target="_blank" rel="noopener">${esc(c.link.testo)}</a>` : ''}
       ${c.link2 ? ` <a class="btn small sec" href="${c.link2.url}" target="_blank" rel="noopener">${esc(c.link2.testo)}</a>` : ''}</div>
@@ -1268,6 +1277,27 @@ function renderInfo(){
   });
   h += `</div>`;
   $('#tab-info').innerHTML = h;
+  /* Le schede stanno chiuse: si legge la lista dei titoli, si apre quella che
+     serve. Con venti schede aperte tutte insieme la pagina era un muro di
+     testo lungo tre schermate e i titoli non si trovavano piu'. */
+  const scambia = head => {
+    const card = head.parentElement;
+    const apri = !card.classList.contains('open');
+    card.classList.toggle('open', apri);
+    head.setAttribute('aria-expanded', apri ? 'true' : 'false');
+  };
+  $('#infolist').addEventListener('click', e => {
+    const head = e.target.closest('.icard > .head');
+    if (head) scambia(head);
+  });
+  // testata come bottone (div + role): la tastiera va gestita a mano
+  $('#infolist').addEventListener('keydown', e => {
+    if (e.key !== 'Enter' && e.key !== ' ') return;
+    const head = e.target.closest('.icard > .head');
+    if (!head) return;
+    e.preventDefault();
+    scambia(head);
+  });
   $('#infosearch').addEventListener('input',e=>{
     const q = e.target.value.trim().toLowerCase();
     document.querySelectorAll('#infolist .icard').forEach(c=>{
@@ -1750,6 +1780,8 @@ $('#searchinput').addEventListener('input',e=>{
     $('#searchov').classList.remove('open');
     openTab(h.tab);
     if (h.el){ const el = document.getElementById(h.el);
+      // la scheda info nasce chiusa: chi ci arriva dalla ricerca vuole leggerla, non aprirla a mano
+      apriInfoCard(el);
       if (el){ setTimeout(()=>el.scrollIntoView({behavior:'smooth',block:'center'}),150); } }
   }));
 });

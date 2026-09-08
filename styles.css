@@ -333,7 +333,8 @@ main{padding:14px 14px calc(var(--nav-h) + 20px)}
 .acq-code{font-size:12px;color:var(--mint-dp);font-weight:700}
 .acq-pend{font-size:11.5px;padding:6px 12px}
 /* info */
-.icard .head{display:flex;align-items:center;gap:10px}
+.icard .head{display:flex;align-items:center;gap:10px;cursor:pointer;user-select:none}
+.icard .head:focus-visible{outline:2px solid var(--lime);outline-offset:4px;border-radius:12px}
 .icard .head .e{width:44px;height:44px;border-radius:50%;display:flex;align-items:center;
   justify-content:center;flex:0 0 auto;background:rgba(194,88,50,.14);color:var(--mint)}
 .icard[data-tema="Prima di partire"] .head .e,.icard[data-tema="Before you leave"] .head .e{background:rgba(0,80,111,.10);color:var(--lime)}
@@ -344,7 +345,14 @@ main{padding:14px 14px calc(var(--nav-h) + 20px)}
 .icard[data-tema="Emergenze"] .head .e,.icard[data-tema="Emergencies"] .head .e{background:rgba(200,9,13,.12);color:var(--red)}
 .icard[data-tema="Dormire"] .head .e,.icard[data-tema="Sleeping"] .head .e{background:rgba(112,72,232,.10);color:#7048e8}
 .icard .head h3{flex:1;margin:0}
-.icard .body{display:block;margin-top:8px}
+/* chiusa si legge solo il titolo, si tocca per aprire: la freccia dice che
+   sotto c'e' altro, ed e' disegnata in CSS per non toccare lo sprite icone */
+.icard .chev{width:9px;height:9px;flex:0 0 auto;margin-right:5px;position:relative;top:-3px;
+  border-right:2px solid var(--muted);border-bottom:2px solid var(--muted);
+  transform:rotate(45deg);transition:transform .15s,top .15s}
+.icard.open .chev{transform:rotate(-135deg);top:2px}
+.icard .body{display:none;margin-top:8px}
+.icard.open .body{display:block}
 .itheme{font-size:13px;text-transform:uppercase;letter-spacing:1.5px;color:var(--mint);
   margin:26px 2px 10px;font-weight:800}
 .itheme:first-of-type{margin-top:4px}
@@ -487,7 +495,7 @@ nav button.fab{color:var(--lime);font-weight:700}
   #tab-percorso.on>.card:first-child,#mapcard,#tab-percorso #carnetcard{grid-column:1/-1}
   #cv-scroll .cvbody{max-width:720px}
   #infolist{display:grid;grid-template-columns:repeat(auto-fit,minmax(340px,1fr));gap:16px;align-items:stretch}
-  #infolist .icard{margin-bottom:0}
+  #infolist .icard{margin-bottom:0;align-self:start} /* chiusa e' bassa: non si stira sulla vicina aperta */
   #infolist .itheme{grid-column:1/-1}
   .bigbtns{grid-template-columns:repeat(4,1fr);max-width:900px}
   #minimap,#gpsmap{height:560px}
