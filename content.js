@@ -128,7 +128,6 @@ preparazione: {
       { id: "gomme", voce: "Puncture-resistant tyres", sponsor: "Vittoria", url: null, codice: null }, // ✱ RideArmor consigliata in guida 2026; codice BIKEADVSERIES26 SCADUTO 31/12/2025 — mai hardcodare scadenze nel testo
       { id: "borse", voce: "Bikepacking bags", sponsor: "Miss Grape", url: null, codice: null },
       { id: "sella", voce: "Saddle", sponsor: "Selle Italia", url: null, codice: null },
-      { id: "scarpe", voce: "Shoes", sponsor: "Northwave", url: null, codice: null },
       { id: "casco", voce: "Helmet and lock", sponsor: "Abus", url: null, codice: null },
       { id: "nutrizione", voce: "Nutrition", sponsor: "Enervit", url: null, codice: null },
       { id: "abbigliamento", voce: "Arctic and rain layers", sponsor: "RH+", url: null, codice: null },
@@ -529,7 +528,7 @@ ui: {
   searchExtra: {
     dormire: { t: "Sleeping along the route", s: "The accommodation map with prices and availability", k: "sleep book hotel stay night map campsite cabin booking" },
     live: { t: "Where am I / Weather", s: "GPS on the route, weather along the corridor", k: "live gps where am i position weather midnight sun ahead" },
-    prep: { t: "Arrive prepared", s: "Training, bike, arctic kit and the shopping list", k: "preparation arrive prepared training discounts sponsors shopping list tyres bags saddle shoes helmet lock nutrition clothing lights vest vittoria miss grape selle italia northwave abus enervit rh sportler power bank" },
+    prep: { t: "Arrive prepared", s: "Training, bike, arctic kit and the shopping list", k: "preparation arrive prepared training discounts sponsors shopping list tyres bags saddle shoes helmet lock nutrition clothing lights vest vittoria miss grape selle italia abus enervit rh sportler power bank" },
     carnet: { t: "Carnet de Passage", s: "The four Gates and the finish, stamp by stamp", k: "carnet gate stamp munchen berlin granna rovaniemi north cape passage card" },
     rientro: { t: "Getting back home", s: "Buses, ferries, flights and bike boxes from the far north", k: "back home return bus alta tromso rovaniemi flight box bike snelandia hurtigruten" }
   },
@@ -654,7 +653,6 @@ preparazione: {
       { id: "gomme", voce: "Gomme antiforatura", sponsor: "Vittoria", url: null, codice: null },
       { id: "borse", voce: "Borse da bikepacking", sponsor: "Miss Grape", url: null, codice: null },
       { id: "sella", voce: "Sella", sponsor: "Selle Italia", url: null, codice: null },
-      { id: "scarpe", voce: "Scarpe", sponsor: "Northwave", url: null, codice: null },
       { id: "casco", voce: "Casco e antifurto", sponsor: "Abus", url: null, codice: null },
       { id: "nutrizione", voce: "Nutrizione", sponsor: "Enervit", url: null, codice: null },
       { id: "abbigliamento", voce: "Strati artici e antipioggia", sponsor: "RH+", url: null, codice: null },
@@ -1044,7 +1042,7 @@ ui: {
   searchExtra: {
     dormire: { t: "Dormire lungo il percorso", s: "La mappa alloggi con prezzi e disponibilità", k: "dormire prenotare hotel alloggio notte mappa campeggio cabin booking prenotazione" },
     live: { t: "Dove sono / Meteo", s: "GPS sul percorso, meteo lungo il corridoio", k: "live gps dove sono posizione meteo sole mezzanotte davanti" },
-    prep: { t: "Arriva preparato", s: "Allenamento, bici, kit artico e la lista della spesa", k: "preparazione arriva preparato allenamento sconti sponsor acquisti lista spesa gomme borse sella scarpe casco antifurto nutrizione abbigliamento luci gilet vittoria miss grape selle italia northwave abus enervit rh sportler power bank" },
+    prep: { t: "Arriva preparato", s: "Allenamento, bici, kit artico e la lista della spesa", k: "preparazione arriva preparato allenamento sconti sponsor acquisti lista spesa gomme borse sella scarpe casco antifurto nutrizione abbigliamento luci gilet vittoria miss grape selle italia abus enervit rh sportler power bank" },
     carnet: { t: "Carnet de Passage", s: "I quattro Gate e l'arrivo, timbro dopo timbro", k: "carnet gate timbro munchen berlino granna rovaniemi capo nord passage card" },
     rientro: { t: "Il rientro", s: "Bus, traghetti, voli e scatoloni dal grande nord", k: "rientro ritorno casa bus alta tromso rovaniemi volo scatolone bici snelandia hurtigruten" }
   },
